@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>estudeihoje - Cronograma Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      body {
+        font-family: 'Inter', sans-serif;
+        -webkit-print-color-adjust: exact;
+      }
+
+      @media print {
+        @page {
+          margin: 1.5cm;
+          size: A4;
+        }
+
+        /* DESTAVA O LAYOUT PARA IMPRESSÃO */
+        html, body, #root {
+          height: auto !important;
+          overflow: visible !important;
+          background: white !important;
+          position: static !important;
+        }
+
+        /* Esconde elementos de navegação */
+        aside, nav, .no-print, button, .mobile-nav, [role="tablist"], footer {
+          display: none !important;
+        }
+
+        /* Remove as restrições de flexbox e altura do App */
+        .flex.h-screen {
+          display: block !important;
+          height: auto !important;
+          overflow: visible !important;
+          position: static !important;
+        }
+
+        main {
+          margin: 0 !important;
+          padding: 0 !important;
+          height: auto !important;
+          overflow: visible !important;
+          display: block !important;
+          position: static !important;
+        }
+
+        .max-w-6xl {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+
+        /* Organização visual no papel */
+        .week-section {
+          break-before: page; /* Cada semana começa em uma página nova */
+          padding-top: 20px;
+        }
+
+        .day-section {
+          break-inside: avoid;
+          margin-bottom: 2rem !important;
+        }
+
+        .grid {
+          display: block !important; /* Em vez de grid, empilha no papel para não cortar */
+        }
+
+        .rounded-2xl {
+          border: 1px solid #e2e8f0 !important;
+          margin-bottom: 10px !important;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .print-header {
+          display: block !important;
+          text-align: center;
+          padding: 30px 0;
+          border-bottom: 3px solid #4f46e5;
+          margin-bottom: 40px;
+        }
+
+        .print-header h1 {
+          font-size: 28pt;
+          color: #4f46e5;
+          margin: 0;
+          font-weight: 800;
+        }
+      }
+
+      .print-header {
+        display: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
