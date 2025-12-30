@@ -63,6 +63,9 @@ export function usePersistence(
                 // Allow saving after initial load
                 setTimeout(() => setSynced(true), 1000);
             }
+        }, (error) => {
+            console.error("Firestore error:", error);
+            setLoading(false);
         });
 
         return () => unsubSnapshot();
